@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6,7 +6,7 @@
 <title>Emir Llagas — Junior Programmer &amp; Designer</title>
 <meta name="description" content="Emir Llagas — Junior Programmer & Designer based in Sharjah, UAE. Web development, desktop apps, mobile UI, and graphic design.">
 
-<link rel="icon" href="assets/img/EmDesignIcon.png">
+<link rel="icon" href="assets/img/EmDesignIcon.webp">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0D1117">
@@ -487,10 +487,297 @@ footer p{color:var(--text-dim); font-size:.85rem;}
 }
 @media (max-width:600px){
   .skills-grid, .services-grid{grid-template-columns:1fr;}
-  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .gallery-grid{grid-template-columns:1fr;}
   .facts{grid-template-columns:1fr;}
   .section{padding:64px 0;}
+  .hamburger{width:44px; height:44px; font-size:20px;}
+  #mobile-panel{animation:panelIn .25s ease;}
+  .hero-actions .btn{flex:1 1 100%; justify-content:center;}
+  .sticky-hire{display:flex !important;}
 }
+@keyframes panelIn{from{opacity:0; transform:translateY(-8px);} to{opacity:1; transform:none;}}
+.sticky-hire{
+  display:none; position:fixed; left:16px; right:16px; bottom:16px; z-index:480;
+  justify-content:center; padding:15px 24px; border-radius:999px;
+  background:var(--accent); color:var(--accent-ink); font-weight:700; font-size:.95rem;
+  box-shadow:0 18px 40px -10px rgba(0,0,0,.45);
+}
+.feature-thumb{background-size:cover; background-position:center; transition:transform .5s ease;}
+.feature-card:hover .feature-thumb{transform:scale(1.06);}
+.feature-thumb{overflow:hidden;}
+#lightbox{flex-direction:column; gap:14px;}
+#lightbox figcaption{color:#fff; font-family:var(--font-m); font-size:.85rem; text-align:center;}
+.lb-close{background:none; border:none; font-size:2rem; color:#fff; cursor:pointer; line-height:1;}
+.breadcrumb{animation:crumbIn .6s ease both;}
+@keyframes crumbIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+
+/* ============================================================
+   INTERACTIVE ENHANCEMENTS
+============================================================ */
+
+/* Feature card hover enhancements */
+.feature-card {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,.25);
+  background: var(--surface-2);
+}
+
+/* Button hover enhancements */
+.btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,.3);
+}
+
+/* Skill card hover effects */
+.skill-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+
+.skill-card:hover .bar-fill {
+  background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-2));
+}
+
+/* Portfolio filter/gallery animations */
+.g-item {
+  transition: transform 0.4s ease, opacity 0.3s ease, box-shadow 0.3s ease;
+}
+
+.g-item:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 30px -5px rgba(0,0,0,.3);
+}
+
+.g-item.filtered {
+  opacity: 0.3;
+  transform: scale(0.95);
+}
+
+.g-item.filtered:hover {
+  opacity: 0.5;
+  transform: scale(1);
+}
+
+/* Lightbox zoom animation */
+#lightbox {
+  transition: opacity 0.3s ease;
+}
+
+#lightbox img {
+  transition: transform 0.3s ease;
+  transform: scale(1);
+}
+
+#lightbox.open img {
+  transform: scale(1.02);
+}
+
+/* FAQ accordion smooth animation - JS sets maxHeight dynamically */
+.faq-a {
+  transition: max-height 0.3s ease-out;
+}
+
+/* Cursor trail */
+.cursor-trail {
+  width: 30px;
+  height: 30px;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  transition: width 0.2s, height 0.2s;
+  display: none;
+}
+
+.cursor-trail::after {
+  content: '';
+  position: absolute;
+  inset: 50%;
+  border-radius: 50%;
+  background: inherit;
+  opacity: 0.5;
+}
+
+/* Service card hover */
+.service-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+
+.service-card:hover i {
+  color: var(--accent-2);
+}
+
+/* About facts hover */
+.fact {
+  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+
+.fact:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+
+/* Contact info item hover */
+.info-item {
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.info-item:hover {
+  transform: translateX(5px);
+  border-color: var(--accent);
+}
+
+.info-item:hover i {
+  color: var(--accent-2);
+}
+
+/* Back to top button hover */
+#totop {
+  transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+#totop:hover {
+  transform: translateY(-3px);
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+
+/* Theme toggle hover */
+.theme-toggle button {
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle button:hover {
+  transform: scale(1.1);
+}
+
+/* Social links hover */
+.hero-social a {
+  transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.hero-social a:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Resume timeline hover */
+.tl-item {
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.tl-item:hover {
+  transform: translateX(5px);
+}
+
+.tl-item:hover::before {
+  background: var(--accent-2);
+  border-color: var(--accent-2);
+}
+
+/* Filter button hover */
+.filter-row button {
+  transition: all 0.3s ease;
+}
+
+.filter-row button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+
+/* ============================================================
+   ENHANCED THEME & ACCESSIBILITY
+============================================================ */
+
+:root {
+  --accent-primary: var(--accent);
+  --accent-secondary: var(--accent-2);
+  --accent-tertiary: #ff6b6b;
+  --success: #38bdf8;
+  --warning: #f6e05e;
+  --error: #f87171;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .cursor-trail { display: none !important; }
+  .hero-photo { transition: none !important; }
+}
+
+/* ============================================================
+   GRADIENT HERO BACKGROUND
+============================================================ */
+#home {
+  background: linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%);
+}
+
+.hero-name {
+  background: linear-gradient(135deg, var(--text) 0%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================================
+   MOBILE NAV IMPROVEMENTS
+============================================================ */
+#navtabs a { padding: 10px 14px; font-size: .78rem; }
+#navtabs a.active { color: var(--accent-ink); background: var(--accent-primary); border-radius: var(--radius-m); }
+#mobile-panel { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+#mobile-panel a:hover { background: var(--surface); border-radius: 12px; }
+
+/* ============================================================
+   BUTTON RIPPLE EFFECT
+============================================================ */
+.btn { position: relative; overflow: hidden; }
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+.btn:hover::after { transform: translateX(100%); }
 
 /* ---------- PWA install button ---------- */
 #pwa-install{
@@ -584,7 +871,7 @@ footer p{color:var(--text-dim); font-size:.85rem;}
     </div>
     <div class="hero-photo-wrap">
       <div class="hero-photo">
-        <img src="assets/img/my-profile-img.jpg" alt="Emir Llagas">
+        <img src="assets/img/my-profile-img.jpg" alt="Emir Llagas" width="360" height="378" decoding="async" fetchpriority="high">
         <div class="tag">📍 Bulacan, Philippines — Web Developer</div>
       </div>
     </div>
@@ -606,7 +893,7 @@ footer p{color:var(--text-dim); font-size:.85rem;}
     </div>
     <div class="feature-grid">
       <a href="https://sasadmd31.github.io/MelissaDelaCruz_DMD-Portfolio/index.html" target="_blank" class="feature-card reveal">
-        <div class="feature-thumb" style="background-image:url('assets/img/dmdprtfolio_mu.jpg')">
+        <div class="feature-thumb" style="background-image:url('assets/img/dmdprtfolio_mu.webp')">
           <span class="badge">Commission</span>
         </div>
         <div class="feature-body">
@@ -632,7 +919,7 @@ footer p{color:var(--text-dim); font-size:.85rem;}
         </div>
       </a>
       <a href="https://digishots.infinityfree.io/" target="_blank" class="feature-card reveal">
-        <div class="feature-thumb" style="background-image:url('assets/img/DIGISHOTS_MOCKUP.png')">
+        <div class="feature-thumb" style="background-image:url('assets/img/DIGISHOTS_MOCKUP.webp')">
           <span class="badge">Commission Project</span>
         </div>
         <div class="feature-body">
@@ -645,7 +932,7 @@ footer p{color:var(--text-dim); font-size:.85rem;}
         </div>
       </a>
       <a href="https://my-expense-tracker.infinityfree.io/main-page.php" target="_blank" class="feature-card reveal">
-        <div class="feature-thumb" style="background-image:url('assets/img/personalexpensetracker.jpg')">
+        <div class="feature-thumb" style="background-image:url('assets/img/personalexpensetracker.webp')">
           <span class="badge">Personal Project</span>
         </div>
         <div class="feature-body">
@@ -657,8 +944,22 @@ footer p{color:var(--text-dim); font-size:.85rem;}
           </div>
         </div>
       </a>
+
+      <a href="qr-maker.html" target="_blank" class="feature-card reveal">
+        <div class="feature-thumb" style="background-image:url('assets/img/qrmaker.png')">
+          <span class="badge">Personal Project</span>
+        </div>
+        <div class="feature-body">
+          <h3>RTS — QR Code Maker</h3>
+          <p>Create your own and design your QR code easily without sign up</p>
+          <div class="feature-foot">
+            <div class="tag-row"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span></div>
+            <span class="feature-arrow">→</span>
+          </div>
+        </div>
+      </a>
       <a href="https://rentahubph.infinityfree.io/main-page.php" target="_blank" class="feature-card reveal">
-        <div class="feature-thumb" style="background-image:url('assets/img/rentahub.jpg')">
+        <div class="feature-thumb" style="background-image:url('assets/img/rentahub.webp')">
           <span class="badge">Personal Project</span>
         </div>
         <div class="feature-body">
@@ -671,7 +972,7 @@ footer p{color:var(--text-dim); font-size:.85rem;}
         </div>
       </a>
       <a href="http://rhymerides.infinityfree.io/" target="_blank" class="feature-card reveal">
-        <div class="feature-thumb" style="background-image:url('assets/img/rimerides.jpg')">
+        <div class="feature-thumb" style="background-image:url('assets/img/rimerides.webp')">
           <span class="badge">Personal Project</span>
         </div>
         <div class="feature-body">
@@ -697,7 +998,7 @@ footer p{color:var(--text-dim); font-size:.85rem;}
         </div>
       </a>
       <a href="BarHome.html" target="_blank" class="feature-card reveal">
-        <div class="feature-thumb" style="background-image:url('assets/img/bar_mock.jpg')">
+        <div class="feature-thumb" style="background-image:url('assets/img/bar_mock.webp')">
           <span class="badge">Commission</span>
         </div>
         <div class="feature-body">
@@ -717,7 +1018,7 @@ footer p{color:var(--text-dim); font-size:.85rem;}
 <section id="about" class="section">
   <div class="wrap about-grid">
     <div class="about-photo reveal">
-      <img src="assets/img/my-profile-img.jpg" alt="Emir Llagas portrait">
+      <img src="assets/img/my-profile-img.jpg" alt="Emir Llagas portrait" width="480" height="600" loading="lazy" decoding="async">
     </div>
     <div class="about-bio reveal">
       <p class="eyebrow">about</p>
@@ -851,7 +1152,8 @@ footer p{color:var(--text-dim); font-size:.85rem;}
   </div>
 </section>
 
-<div id="lightbox"><span class="lb-close" id="lb-close">&times;</span><img id="lb-img" alt=""></div>
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image preview"><button class="lb-close" id="lb-close" aria-label="Close preview">&times;</button><figure style="margin:0; text-align:center;"><img id="lb-img" alt=""><figcaption id="lb-caption"></figcaption></figure></div>
+<a href="https://wa.me/639773590937" target="_blank" class="sticky-hire" aria-label="Hire Emir via WhatsApp"><i class="bi bi-whatsapp"></i>&nbsp;Hire Me</a>
 
 <!-- ============================ SERVICES ============================ -->
 <section id="services" class="section">
@@ -984,9 +1286,15 @@ footer p{color:var(--text-dim); font-size:.85rem;}
   tick();
 })();
 
-/* ---------- reveal on scroll ---------- */
+/* ---------- reveal on scroll (with staggered delays) ---------- */
 (function(){
   const items=document.querySelectorAll('.reveal');
+  // Stagger by position within each parent group
+  const counts=new Map();
+  items.forEach(el=>{
+    const p=el.parentElement; const n=counts.get(p)||0; counts.set(p,n+1);
+    el.style.transitionDelay=Math.min(n,8)*80+'ms';
+  });
   const obs=new IntersectionObserver((entries)=>{
     entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
   },{threshold:.15});
@@ -1037,37 +1345,37 @@ footer p{color:var(--text-dim); font-size:.85rem;}
     {src:"assets/img/portfolio/g1.jpg", cat:"Mockups"},
     {src:"assets/img/portfolio/g2.jpg", cat:"Mockups"},
     {src:"assets/img/portfolio/g3.jpg", cat:"Mockups"},
-    {src:"assets/img/portfolio/jORDAN_TEMPLATE.png", cat:"Templates"},
-    {src:"assets/img/portfolio/KD_STAT_TEST.png", cat:"Templates"},
-    {src:"assets/img/portfolio/kobe_template.png", cat:"Templates"},
-    {src:"assets/img/portfolio/lebron_TEMPLATE.png", cat:"Templates"},
-    {src:"assets/img/portfolio/nbakoto.png", cat:"Templates"},
-    {src:"assets/img/portfolio/rhyme.png", cat:"Templates"},
-    {src:"assets/img/portfolio/Rhyme_Template.png", cat:"Templates"},
-    {src:"assets/img/portfolio/mock1.jpg", cat:"Mockups"},
-    {src:"assets/img/portfolio/mock2.jpg", cat:"Mockups"},
-    {src:"assets/img/portfolio/mock3.jpg", cat:"Mockups"},
-    {src:"assets/img/portfolio/mock4.jpg", cat:"Mockups"},
-    {src:"assets/img/portfolio/food1.jpg", cat:"Food"},
-    {src:"assets/img/portfolio/food2.jpg", cat:"Food"},
-    {src:"assets/img/portfolio/food3.jpg", cat:"Food"},
-    {src:"assets/img/portfolio/food4.jpg", cat:"Food"},
-    {src:"assets/img/portfolio/sports1.jpg", cat:"Sports"},
-    {src:"assets/img/portfolio/sports2.jpg", cat:"Sports"},
-    {src:"assets/img/portfolio/sports3.jpg", cat:"Sports"},
-    {src:"assets/img/portfolio/sports4.jpg", cat:"Sports"},
-    {src:"assets/img/portfolio/social1.jpg", cat:"Social"},
-    {src:"assets/img/portfolio/social2.jpg", cat:"Social"},
-    {src:"assets/img/portfolio/social3.jpg", cat:"Social"},
-    {src:"assets/img/portfolio/social4.jpg", cat:"Social"},
-    {src:"assets/img/portfolio/invitations1.jpg", cat:"Invitations"},
-    {src:"assets/img/portfolio/invitations2.jpg", cat:"Invitations"},
-    {src:"assets/img/portfolio/invitations3.jpg", cat:"Invitations"},
-    {src:"assets/img/portfolio/invitations4.jpg", cat:"Invitations"},
-    {src:"assets/img/portfolio/bday1.jpg", cat:"Birthday"},
-    {src:"assets/img/portfolio/bday2.jpg", cat:"Birthday"},
-    {src:"assets/img/portfolio/bday3.jpg", cat:"Birthday"},
-    {src:"assets/img/portfolio/bday4.jpg", cat:"Birthday"},
+    {src:"assets/img/portfolio/jORDAN_TEMPLATE.webp", cat:"Templates"},
+    {src:"assets/img/portfolio/KD_STAT_TEST.webp", cat:"Templates"},
+    {src:"assets/img/portfolio/kobe_template.webp", cat:"Templates"},
+    {src:"assets/img/portfolio/lebron_TEMPLATE.webp", cat:"Templates"},
+    {src:"assets/img/portfolio/nbakoto.webp", cat:"Templates"},
+    {src:"assets/img/portfolio/rhyme.webp", cat:"Templates"},
+    {src:"assets/img/portfolio/Rhyme_Template.webp", cat:"Templates"},
+    {src:"assets/img/portfolio/mock1.webp", cat:"Mockups"},
+    {src:"assets/img/portfolio/mock2.webp", cat:"Mockups"},
+    {src:"assets/img/portfolio/mock3.webp", cat:"Mockups"},
+    {src:"assets/img/portfolio/mock4.webp", cat:"Mockups"},
+    {src:"assets/img/portfolio/food1.webp", cat:"Food"},
+    {src:"assets/img/portfolio/food2.webp", cat:"Food"},
+    {src:"assets/img/portfolio/food3.webp", cat:"Food"},
+    {src:"assets/img/portfolio/food4.webp", cat:"Food"},
+    {src:"assets/img/portfolio/sports1.webp", cat:"Sports"},
+    {src:"assets/img/portfolio/sports2.webp", cat:"Sports"},
+    {src:"assets/img/portfolio/sports3.webp", cat:"Sports"},
+    {src:"assets/img/portfolio/sports4.webp", cat:"Sports"},
+    {src:"assets/img/portfolio/social1.webp", cat:"Social"},
+    {src:"assets/img/portfolio/social2.webp", cat:"Social"},
+    {src:"assets/img/portfolio/social3.webp", cat:"Social"},
+    {src:"assets/img/portfolio/social4.webp", cat:"Social"},
+    {src:"assets/img/portfolio/invitations1.webp", cat:"Invitations"},
+    {src:"assets/img/portfolio/invitations2.webp", cat:"Invitations"},
+    {src:"assets/img/portfolio/invitations3.webp", cat:"Invitations"},
+    {src:"assets/img/portfolio/invitations4.webp", cat:"Invitations"},
+    {src:"assets/img/portfolio/bday1.webp", cat:"Birthday"},
+    {src:"assets/img/portfolio/bday2.webp", cat:"Birthday"},
+    {src:"assets/img/portfolio/bday3.webp", cat:"Birthday"},
+    {src:"assets/img/portfolio/bday4.webp", cat:"Birthday"},
     {src:"assets/img/portfolio/log1.jpg", cat:"Logos"},
     {src:"assets/img/portfolio/log2.jpg", cat:"Logos"},
     {src:"assets/img/portfolio/log3.jpg", cat:"Logos"},
@@ -1103,8 +1411,8 @@ footer p{color:var(--text-dim); font-size:.85rem;}
     items.filter(i=>filter==='All'||i.cat===filter).forEach(i=>{
       const el=document.createElement('div');
       el.className='g-item';
-      el.innerHTML=`<img loading="lazy" src="${i.src}" alt="${i.cat} design"><div class="ov"><span>${i.cat}</span></div>`;
-      el.addEventListener('click',()=>{ lbImg.src=i.src; lightbox.classList.add('open'); });
+      el.innerHTML=`<img loading="lazy" decoding="async" src="${i.src}" alt="${i.cat} design"><div class="ov"><span>${i.cat}</span></div>`;
+      el.addEventListener('click',()=>{ lbImg.src=i.src; document.getElementById('lb-caption').textContent=i.cat+' design'; lightbox.classList.add('open'); });
       grid.appendChild(el);
     });
   }
@@ -1114,20 +1422,100 @@ footer p{color:var(--text-dim); font-size:.85rem;}
   lightbox.addEventListener('click',(e)=>{ if(e.target===lightbox) lightbox.classList.remove('open'); });
 })();
 
-/* ---------- FAQ accordion ---------- */
+/* ---------- FAQ accordion (keyboard accessible) ---------- */
 (function(){
-  document.querySelectorAll('.faq-item').forEach(item=>{
+  document.querySelectorAll('.faq-item').forEach((item,idx)=>{
     const q=item.querySelector('.faq-q'), a=item.querySelector('.faq-a');
-    q.addEventListener('click',()=>{
+    const aid='faq-a-'+idx; a.id=aid;
+    q.setAttribute('aria-expanded','false'); q.setAttribute('aria-controls',aid);
+    function toggle(){
       const isOpen=item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(i=>{ i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight=null; });
-      if(!isOpen){ item.classList.add('open'); a.style.maxHeight=a.scrollHeight+'px'; }
-    });
+      document.querySelectorAll('.faq-item').forEach(i=>{ i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight=null; i.querySelector('.faq-q').setAttribute('aria-expanded','false'); });
+      if(!isOpen){ item.classList.add('open'); a.style.maxHeight=a.scrollHeight+'px'; q.setAttribute('aria-expanded','true'); }
+    }
+    q.addEventListener('click',toggle);
+    q.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); } });
   });
 })();
 
 /* ---------- back to top ---------- */
 document.getElementById('totop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ---------- Cursor trail effect (deferred until idle) ---------- */
+function initCursorTrail(){
+(function(){
+  const trail = document.createElement('div');
+  trail.className = 'cursor-trail';
+  document.body.appendChild(trail);
+  
+  let mouseX = 0, mouseY = 0;
+  let trailX = 0, trailY = 0;
+  
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    trail.style.display = 'block';
+  });
+  
+  function animateTrail() {
+    trailX += (mouseX - trailX) * 0.15;
+    trailY += (mouseY - trailY) * 0.15;
+    trail.style.left = trailX + 'px';
+    trail.style.top = trailY + 'px';
+    requestAnimationFrame(animateTrail);
+  }
+  animateTrail();
+  
+  // Hide trail when mouse leaves window
+  document.addEventListener('mouseleave', () => {
+    trail.style.display = 'none';
+  });
+})();
+}
+if('requestIdleCallback' in window){ requestIdleCallback(initCursorTrail,{timeout:2000}); } else { window.addEventListener('load',initCursorTrail); }
+
+/* ---------- Parallax hero photo (deferred until idle) ---------- */
+function initParallax(){
+(function(){
+  const heroPhoto = document.querySelector('.hero-photo');
+  const heroPhotoWrap = document.querySelector('.hero-photo-wrap');
+  
+  if (heroPhoto && heroPhotoWrap) {
+    heroPhotoWrap.addEventListener('mousemove', (e) => {
+      const rect = heroPhotoWrap.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = (y - centerY) / 20;
+      const rotateY = (centerX - x) / 20;
+      
+      heroPhoto.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+    });
+    
+    heroPhotoWrap.addEventListener('mouseleave', () => {
+      heroPhoto.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+    });
+  }
+})();
+}
+if('requestIdleCallback' in window){ requestIdleCallback(initParallax,{timeout:2000}); } else { window.addEventListener('load',initParallax); }
+
+/* ---------- Smooth scroll for anchor links ---------- */
+(function(){
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+})();
 
 /* ---------- PWA / service worker ---------- */
 (function(){

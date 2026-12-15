@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR Maker</title>
+  <meta name="description" content="Free customizable QR code maker. Colors, dot shapes, logo, frame. Runs fully in your browser.">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>QR Maker</span>
+    </div>
+    <p class="tagline">Free, no sign-up. Everything runs in your browser, nothing is uploaded.</p>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: all the settings -->
+    <section class="controls">
+
+      <!-- 1. Content -->
+      <div class="card">
+        <h2><span class="step">1</span> Content</h2>
+        <div class="tabs" id="typeTabs" role="tablist">
+          <button type="button" data-type="url" class="active">URL</button>
+          <button type="button" data-type="text">Text</button>
+          <button type="button" data-type="wifi">WiFi</button>
+          <button type="button" data-type="vcard">Contact</button>
+          <button type="button" data-type="email">Email</button>
+          <button type="button" data-type="sms">SMS</button>
+          <button type="button" data-type="whatsapp">WhatsApp</button>
+          <button type="button" data-type="phone">Phone</button>
+          <button type="button" data-type="geo">Location</button>
+        </div>
+
+        <!-- One panel per content type. Only the active one is shown. -->
+        <div class="panel active" data-panel="url">
+          <label>Website link<input type="text" data-field="url" placeholder="https://example.com" value="https://example.com"></label>
+        </div>
+
+        <div class="panel" data-panel="text">
+          <label>Text<textarea data-field="text" rows="4" placeholder="Any text"></textarea></label>
+        </div>
+
+        <div class="panel" data-panel="wifi">
+          <label>Network name (SSID)<input type="text" data-field="ssid"></label>
+          <label>Password<input type="text" data-field="wifiPass"></label>
+          <div class="row">
+            <label>Security
+              <select data-field="wifiEnc">
+                <option value="WPA">WPA / WPA2 / WPA3</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">None (open)</option>
+              </select>
+            </label>
+            <label class="check"><input type="checkbox" data-field="wifiHidden"> Hidden network</label>
+          </div>
+        </div>
+
+        <div class="panel" data-panel="vcard">
+          <div class="row">
+            <label>First name<input type="text" data-field="vFirst"></label>
+            <label>Last name<input type="text" data-field="vLast"></label>
+          </div>
+          <div class="row">
+            <label>Company<input type="text" data-field="vOrg"></label>
+            <label>Job title<input type="text" data-field="vTitle"></label>
+          </div>
+          <div class="row">
+            <label>Phone<input type="tel" data-field="vPhone"></label>
+            <label>Email<input type="email" data-field="vEmail"></label>
+          </div>
+          <label>Website<input type="text" data-field="vUrl"></label>
+          <label>Address<input type="text" data-field="vAddr"></label>
+        </div>
+
+        <div class="panel" data-panel="email">
+          <label>To<input type="email" data-field="emTo" placeholder="name@example.com"></label>
+          <label>Subject<input type="text" data-field="emSubject"></label>
+          <label>Message<textarea data-field="emBody" rows="3"></textarea></label>
+        </div>
+
+        <div class="panel" data-panel="sms">
+          <label>Phone number<input type="tel" data-field="smsTo" placeholder="+971 50 123 4567"></label>
+          <label>Message<textarea data-field="smsBody" rows="3"></textarea></label>
+        </div>
+
+        <div class="panel" data-panel="whatsapp">
+          <label>Phone number with country code<input type="tel" data-field="waTo" placeholder="+63 917 123 4567"></label>
+          <label>Pre-filled message (optional)<textarea data-field="waBody" rows="3"></textarea></label>
+        </div>
+
+        <div class="panel" data-panel="phone">
+          <label>Phone number<input type="tel" data-field="telTo" placeholder="+63 917 123 4567"></label>
+        </div>
+
+        <div class="panel" data-panel="geo">
+          <div class="row">
+            <label>Latitude<input type="text" data-field="lat" placeholder="14.5995"></label>
+            <label>Longitude<input type="text" data-field="lng" placeholder="120.9842"></label>
+          </div>
+          <p class="hint">Tip: in Google Maps, right-click a spot and click the numbers to copy them.</p>
+        </div>
+      </div>
+
+      <!-- 2. Style -->
+      <div class="card">
+        <h2><span class="step">2</span> Style</h2>
+
+        <div class="presets" id="presets">
+          <button type="button" data-preset="classic">Classic</button>
+          <button type="button" data-preset="rounded">Rounded</button>
+          <button type="button" data-preset="dots">Dots</button>
+          <button type="button" data-preset="ocean">Ocean gradient</button>
+          <button type="button" data-preset="sunset">Sunset gradient</button>
+        </div>
+
+        <div class="row">
+          <label>Dot shape
+            <select id="dotType">
+              <option value="square">Square</option>
+              <option value="rounded">Rounded</option>
+              <option value="extra-rounded">Extra rounded</option>
+              <option value="dots">Dots</option>
+              <option value="classy">Classy</option>
+              <option value="classy-rounded">Classy rounded</option>
+            </select>
+          </label>
+          <label>Dot color<input type="color" id="dotColor" value="#111827"></label>
+        </div>
+
+        <label class="check"><input type="checkbox" id="useGradient"> Use gradient for dots</label>
+        <div class="row" id="gradientRow" hidden>
+          <label>Second color<input type="color" id="dotColor2" value="#2563eb"></label>
+          <label>Gradient type
+            <select id="gradientType">
+              <option value="linear">Linear</option>
+              <option value="radial">Radial</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="row">
+          <label>Corner frame shape
+            <select id="cornerType">
+              <option value="square">Square</option>
+              <option value="extra-rounded">Rounded</option>
+              <option value="dot">Circle</option>
+            </select>
+          </label>
+          <label>Corner frame color<input type="color" id="cornerColor" value="#111827"></label>
+        </div>
+
+        <div class="row">
+          <label>Corner center shape
+            <select id="cornerDotType">
+              <option value="square">Square</option>
+              <option value="dot">Circle</option>
+            </select>
+          </label>
+          <label>Corner center color<input type="color" id="cornerDotColor" value="#111827"></label>
+        </div>
+
+        <label>Background color<input type="color" id="bgColor" value="#ffffff"></label>
+      </div>
+
+      <!-- 3. Logo -->
+      <div class="card">
+        <h2><span class="step">3</span> Logo <span class="optional">optional</span></h2>
+        <div class="row">
+          <label>Upload image<input type="file" id="logoFile" accept="image/png,image/jpeg,image/svg+xml,image/webp"></label>
+          <button type="button" class="btn-ghost" id="logoClear" hidden>Remove logo</button>
+        </div>
+        <label>Logo size <output id="logoSizeOut">30%</output>
+          <input type="range" id="logoSize" min="15" max="45" value="30">
+        </label>
+        <label class="check"><input type="checkbox" id="logoHideDots" checked> Clear the dots behind the logo</label>
+        <p class="hint">A logo hides part of the code. The app switches to the highest error correction, so it still scans. Keep the logo small and always test before printing.</p>
+      </div>
+
+      <!-- 4. Frame -->
+      <div class="card">
+        <h2><span class="step">4</span> Frame <span class="optional">optional</span></h2>
+        <div class="row">
+          <label>Frame style
+            <select id="frameStyle">
+              <option value="none">No frame</option>
+              <option value="outline">Outline + label</option>
+              <option value="solid">Solid + label</option>
+            </select>
+          </label>
+          <label>Frame color<input type="color" id="frameColor" value="#111827"></label>
+        </div>
+        <div class="row">
+          <label>Label<input type="text" id="frameLabel" value="SCAN ME" maxlength="30"></label>
+          <label>Label color (solid frame)<input type="color" id="labelColor" value="#ffffff"></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: live preview + download -->
+    <aside class="preview">
+      <div class="card preview-card">
+        <div class="canvas-wrap">
+          <canvas id="previewCanvas" aria-label="QR code preview"></canvas>
+        </div>
+        <p class="status" id="status" role="status"></p>
+
+        <div class="row">
+          <label>Download size
+            <select id="exportSize">
+              <option value="512">512 px (web)</option>
+              <option value="1024" selected>1024 px (standard)</option>
+              <option value="2048">2048 px (print)</option>
+              <option value="4096">4096 px (large print)</option>
+            </select>
+          </label>
+          <label>Error correction
+            <select id="ecLevel">
+              <option value="L">Low (7%)</option>
+              <option value="M" selected>Medium (15%)</option>
+              <option value="Q">Quartile (25%)</option>
+              <option value="H">High (30%)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="downloads">
+          <button type="button" class="btn" data-download="png">Download PNG</button>
+          <button type="button" class="btn btn-alt" data-download="svg">SVG</button>
+          <button type="button" class="btn btn-alt" data-download="jpeg">JPG</button>
+        </div>
+        <p class="hint">SVG stays sharp at any size. Use it for print, tarpaulin and signage.</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="foot">Made by Rhyme Tech System. QR Code is a registered trademark of DENSO WAVE.</footer>
+
+  <script src="assets/vendor/qr-code-styling.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
